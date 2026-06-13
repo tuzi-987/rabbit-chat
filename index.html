@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兔子聊天 - 安全加密聊天</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+</head>
+<body>
+    <!-- 登录/注册页面 -->
+    <div id="authPage" class="auth-container">
+        <div class="auth-box">
+            <div class="logo">
+                <span class="logo-emoji">🐰</span>
+                <h1>兔子聊天</h1>
+                <p class="tagline">安全 · 私密 · 加密</p>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('login')">登录</button>
+                <button class="tab" onclick="showTab('register')">注册</button>
+            </div>
+            
+            <!-- 登录表单 -->
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <input type="text" id="loginUsername" placeholder="用户名" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="密码" required>
+                </div>
+                <button type="submit" class="btn-primary">登录</button>
+            </form>
+            
+            <!-- 注册表单 -->
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <input type="text" id="regUsername" placeholder="用户名（3-30字符）" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="regEmail" placeholder="邮箱地址" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="密码（至少6位）" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPasswordConfirm" placeholder="确认密码" required>
+                </div>
+                <button type="submit" class="btn-primary">注册</button>
+            </form>
+            
+            <div class="features">
+                <div class="feature">
+                    <span class="icon">🔒</span>
+                    <span>端到端加密</span>
+                </div>
+                <div class="feature">
+                    <span class="icon">🛡️</span>
+                    <span>隐私保护</span>
+                </div>
+                <div class="feature">
+                    <span class="icon">⚡</span>
+                    <span>即时通讯</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 聊天主页面 -->
+    <div id="chatPage" class="chat-container hidden">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <span class="avatar" id="currentUserAvatar">🐰</span>
+                    <div class="user-details">
+                        <h3 id="currentUsername">用户名</h3>
+                        <span class="status online">在线</span>
+                    </div>
+                </div>
+                <button class="btn-icon" onclick="logout()" title="退出">🚪</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="搜索用户..." id="searchUser">
+            </div>
+            
+            <div class="conversations" id="conversationsList">
+                <!-- 会话列表动态生成 -->
+            </div>
+            
+            <div class="premium-banner" id="premiumBanner">
+                <h4>升级高级版</h4>
+                <p>解锁军事级加密</p>
+                <button class="btn-premium" onclick="showPremiumModal()">立即升级</button>
+            </div>
+        </div>
+        
+        <!-- 聊天区域 -->
+        <div class="chat-area" id="chatArea">
+            <div class="chat-placeholder">
+                <span class="big-emoji">🐰</span>
+                <h2>欢迎来到兔子聊天</h2>
+                <p>选择一个会话开始聊天</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 高级版弹窗 -->
+    <div id="premiumModal" class="modal hidden">
+        <div class="modal-content premium-content">
+            <button class="close-btn" onclick="closePremiumModal()">×</button>
+            <h2>升级到高级版</h2>
+            <p class="premium-subtitle">解锁全部高级功能</p>
+            
+            <div class="premium-features">
+                <div class="premium-feature">
+                    <span class="icon">🔐</span>
+                    <div>
+                        <h4>军事级加密</h4>
+                        <p>双层AES-256加密保护</p>
+                    </div>
+                </div>
+                <div class="premium-feature">
+                    <span class="icon">🔥</span>
+                    <div>
+                        <h4>阅后即焚</h4>
+                        <p>消息自动销毁</p>
+                    </div>
+                </div>
+                <div class="premium-feature">
+                    <span class="icon">💾</span>
+                    <div>
+                        <h4>无限存储</h4>
+                        <p>永久保存聊天记录</p>
+                    </div>
+                </div>
+                <div class="premium-feature">
+                    <span class="icon">🎨</span>
+                    <div>
+                        <h4>自定义主题</h4>
+                        <p>个性化聊天界面</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>月度会员</h3>
+                    <div class="price">¥29<span>/月</span></div>
+                    <button class="btn-premium" onclick="upgradePremium('monthly')">选择</button>
+                </div>
+                <div class="pricing-card recommended">
+                    <div class="badge">推荐</div>
+                    <h3>年度会员</h3>
+                    <div class="price">¥199<span>/年</span></div>
+                    <button class="btn-premium" onclick="upgradePremium('yearly')">选择</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>永久会员</h3>
+                    <div class="price">¥499<span>一次性</span></div>
+                    <button class="btn-premium" onclick="upgradePremium('lifetime')">选择</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 消息加密提示 -->
+    <div id="encryptionIndicator" class="encryption-indicator hidden">
+        <span class="lock-icon">🔒</span>
+        <span class="encryption-level">端到端加密</span>
+    </div>
+    
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
